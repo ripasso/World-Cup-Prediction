@@ -6,11 +6,10 @@ from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "football_results.csv"
-LEGACY_DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "football_matches.csv"
 
 
 def load_data():
-    data_path = DATA_PATH if DATA_PATH.exists() else LEGACY_DATA_PATH
+    data_path = DATA_PATH if DATA_PATH.exists()
     df = pd.read_csv(data_path)
     print(f"Loaded dataset from {data_path.name}:")
     print(df.head(5).to_string(index=False))
